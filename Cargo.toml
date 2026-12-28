@@ -1,0 +1,13 @@
+[package]
+name = "spamsieve-probe"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Scores one .eml file with SpamSieve, or trains SpamSieve with it"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6.4"
+objc2-core-services = { version = "0.3.2", default-features = false, features = ["std", "AE", "AEDataModel"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = [
+  "std", "bitflags", "objc2-core-services", "NSAppleEventDescriptor", "NSData", "NSDate", "NSError", "NSString",
+] }
