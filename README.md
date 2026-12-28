@@ -61,6 +61,17 @@ which needs the `com.apple.security.automation.apple-events` entitlement.
 When SpamSieve does not answer within 10 seconds, an event is sent again, up to 5 times in all, as
 the SDK does. Whether a training sent twice counts twice is not known.
 
+## Where it would fit
+
+This is the SpamSieve side only, so macOS only. In an app for several systems it would sit behind a
+common interface, as one option next to a filter that works everywhere. What SpamSieve asks of
+such an interface:
+
+- The full message source, which a built-in filter may not need: load it only when asked for.
+- The account and mailbox a message is in.
+- A way to say "no score", for when SpamSieve is not running.
+- Undo: the SDK has no call to take a training back, only training the other way.
+
 ## License
 
 The interface follows C-Command Software's
